@@ -24,10 +24,10 @@ const NAV_LINKS = [
 ]
 
 const TYPING_TEXTS = [
-  "Building Modern Web Applications",
-  "React & Node.js Enthusiast",
-  "Full Stack Developer",
-  "Open to Opportunities",
+  "Building Scalable Enterprise Applications",
+  "CRM & SaaS Development Experience",
+  "React • Node.js • MySQL Specialist",
+  "Internship @ Chemito Infotech",
 ]
 
 const SKILLS: Record<string, { name: string; level: number }[]> = {
@@ -455,12 +455,30 @@ function CursorGlow() {
 function Navbar({ progress }: { progress: number }) {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [active, setActive] = useState("home")
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 20)
     window.addEventListener("scroll", fn, { passive: true })
     return () => window.removeEventListener("scroll", fn)
   }, [])
+useEffect(() => {
+  const handleScroll = () => {
+    NAV_LINKS.forEach((id) => {
+      const el = document.getElementById(id.toLowerCase())
+      if (!el) return
+
+      const rect = el.getBoundingClientRect()
+
+      if (rect.top <= 120 && rect.bottom >= 120) {
+        setActive(id)
+      }
+    })
+  }
+
+  window.addEventListener("scroll", handleScroll)
+  return () => window.removeEventListener("scroll", handleScroll)
+}, [])
 
   const go = (id: string) => {
     document.getElementById(id.toLowerCase())?.scrollIntoView({ behavior: "smooth" })
@@ -474,28 +492,34 @@ function Navbar({ progress }: { progress: number }) {
         style={{
           width: `${progress * 100}%`,
           background: "linear-gradient(90deg, #38bdf8, #8b5cf6, #22d3ee)",
+          boxShadow: "0 0 10px rgba(34,211,238,0.6)"
         }}
       />
       <nav
         className="fixed top-0 left-0 right-0 z-40 transition-all duration-300"
         style={{
-          background: scrolled ? "rgba(5,8,22,0.85)" : "transparent",
-          backdropFilter: scrolled ? "blur(24px)" : "none",
-          WebkitBackdropFilter: scrolled ? "blur(24px)" : "none",
-          borderBottom: scrolled ? "1px solid rgba(56,189,248,0.1)" : "none",
-        }}
+  background: scrolled ? "rgba(5,8,22,0.7)" : "transparent",
+  backdropFilter: scrolled ? "blur(28px)" : "none",
+  WebkitBackdropFilter: scrolled ? "blur(28px)" : "none",
+  borderBottom: scrolled ? "1px solid rgba(56,189,248,0.15)" : "none",
+  
+}}
       >
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
           <button
             onClick={() => go("home")}
-            className="w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold text-sm"
+            className="w-10 h-10 rounded-full overflow-hidden"
             style={{
               fontFamily: "'Outfit', sans-serif",
               background: "linear-gradient(135deg, #38bdf8, #8b5cf6)",
               boxShadow: "0 0 20px rgba(56,189,248,0.4)",
             }}
           >
-            PB
+           <img
+  src="/images/icon.png"
+  alt="logo"
+  className="w-full h-full object-cover"
+/>
           </button>
 
           <div className="hidden md:flex items-center gap-7">
@@ -503,10 +527,10 @@ function Navbar({ progress }: { progress: number }) {
               <button
                 key={l}
                 onClick={() => go(l)}
-                className="text-sm font-medium text-slate-300 transition-colors"
+               className={`text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors ${
+  active === l ? "text-cyan-400" : "text-slate-300"
+}`}
                 style={{ fontFamily: "'Inter', sans-serif" }}
-                onMouseEnter={e => { e.currentTarget.style.color = "#38bdf8" }}
-                onMouseLeave={e => { e.currentTarget.style.color = "#cbd5e1" }}
               >
                 {l}
               </button>
@@ -519,22 +543,11 @@ function Navbar({ progress }: { progress: number }) {
   className="hidden md:block"
 >
   <button
-    className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all"
+    className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all hover:scale-105 hover:shadow-lg"
     style={{
       background: "linear-gradient(135deg, rgba(56,189,248,0.12), rgba(139,92,246,0.12))",
       border: "1px solid rgba(56,189,248,0.25)",
       color: "#38bdf8",
-    }}
-    onMouseEnter={e => {
-      e.currentTarget.style.boxShadow =
-        "0 0 20px rgba(56,189,248,0.25)"
-      e.currentTarget.style.background =
-        "linear-gradient(135deg, rgba(56,189,248,0.2), rgba(139,92,246,0.2))"
-    }}
-    onMouseLeave={e => {
-      e.currentTarget.style.boxShadow = "none"
-      e.currentTarget.style.background =
-        "linear-gradient(135deg, rgba(56,189,248,0.12), rgba(139,92,246,0.12))"
     }}
   >
     <Download size={13} />
@@ -549,7 +562,7 @@ function Navbar({ progress }: { progress: number }) {
 
         {open && (
           <div
-            className="md:hidden px-6 pb-6 flex flex-col gap-1"
+            className="md:hidden px-6 pb-6 flex flex-col gap-1 animate-fadeIn"
             style={{ background: "rgba(5,8,22,0.97)", backdropFilter: "blur(24px)" }}
           >
             {NAV_LINKS.map(l => (
@@ -607,10 +620,10 @@ function Hero() {
             </h1>
 
             <p
-              className="text-xl font-semibold mb-4"
+              className="text-xl font-semibold mb-4 text-slate-300"
               style={{ color: "#94a3b8", fontFamily: "'Outfit', sans-serif" }}
             >
-              Full Stack Developer
+              Full Stack Developer | React • Node.js • MySQL
             </p>
 
             <div className="flex items-center gap-2 h-8 mb-7">
@@ -628,8 +641,8 @@ function Hero() {
             </div>
 
             <p className="text-slate-400 leading-relaxed mb-8 max-w-lg text-sm">
-              Passionate Full Stack Developer with internship experience developing scalable web applications using React.js, Next.js, Node.js, Express.js, MySQL, and MongoDB. Currently pursuing M.Sc. Computer Science while actively seeking Full Stack Developer opportunities.
-            </p>
+Full Stack Developer with hands-on internship experience building enterprise CRM and project management systems. Skilled in React, Node.js, Express, and MySQL. Currently pursuing M.Sc. Computer Science and seeking full-time opportunities.
+</p>
 
             <div className="flex flex-wrap gap-3">
               <a
@@ -649,7 +662,7 @@ function Hero() {
             </div>
 
             <motion.button
-              className="flex items-center gap-2 text-slate-500 hover:text-slate-400 mt-14 transition-colors"
+              className="flex items-center gap-2 text-slate-500 hover:text-cyan-400 mt-14 transition-colors cursor-pointer"
               animate={{ y: [0, 8, 0] }}
               transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
               onClick={() => document.getElementById("about")?.scrollIntoView({ behavior: "smooth" })}
@@ -692,7 +705,7 @@ function Hero() {
                 return (
                   <motion.div
                     key={tech.label}
-                    className="absolute flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium"
+                    className="absolute flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium transition-transform hover:scale-110"
                     style={{
                       left: `calc(50% + ${bx}px - 28px)`,
                       top: `calc(50% + ${by}px - 14px)`,
@@ -718,7 +731,7 @@ function Hero() {
 
               {/* Avatar circle */}
               <div
-                className="relative w-36 h-36 rounded-full flex items-center justify-center"
+                className="relative w-36 h-36 rounded-full overflow-hidden"
                 style={{
                   background: "linear-gradient(135deg, rgba(56,189,248,0.15), rgba(139,92,246,0.15))",
                   border: "2px solid rgba(56,189,248,0.35)",
@@ -734,7 +747,11 @@ function Hero() {
                     WebkitTextFillColor: "transparent",
                   }}
                 >
-                  PB
+                  <img
+  src="/images/icon.png"
+  alt="Prachi"
+  className="w-full h-full object-cover rounded-full"
+/>
                 </span>
               </div>
             </div>
@@ -822,10 +839,10 @@ function About() {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once: true, margin: "-80px" })
 
-  const stats = [
-  { value: "6+", label: "Projects" },
-  { value: "6 Months", label: "Internship" },
-  { value: "12+", label: "Technologies" },
+const stats = [
+  { value: "6+", label: "Full Stack Projects" },
+  { value: "6 Months", label: "Enterprise Internship" },
+  { value: "10+", label: "Technologies Used" },
   { value: "M.Sc", label: "Computer Science" },
 ]
 
@@ -930,7 +947,7 @@ I'm Prachi Bhopale, a Full Stack Developer passionate about building modern, sca
 </p>
 
 <p className="text-slate-400 leading-relaxed mb-8 text-sm">
-Alongside enterprise development, I enjoy creating personal projects that strengthen my problem-solving skills and explore new technologies. I believe in writing clean, maintainable code and continuously improving my technical skills while pursuing my M.Sc. in Computer Science.
+I focus on building scalable backend systems and clean UI experiences. I enjoy solving real-world problems through full stack development and continuously improving my engineering skills through projects and internships.
 </p>
             <div className="flex flex-wrap gap-2">
               {[
@@ -1056,9 +1073,11 @@ function SkillCard({ skill, index }: { skill: { name: string; level: number }; i
       style={{
         background: hov ? "rgba(56,189,248,0.07)" : "rgba(255,255,255,0.03)",
         border: `1px solid ${hov ? "rgba(56,189,248,0.28)" : "rgba(255,255,255,0.07)"}`,
-        boxShadow: hov ? "0 0 24px rgba(56,189,248,0.08)" : "none",
+       boxShadow: hov ? "0 0 12px rgba(56,189,248,0.5)" : "none",
         transform: hov ? "translateY(-4px)" : "translateY(0)",
         backdropFilter: "blur(10px)",
+        transition: "all 0.25s ease",
+cursor: "pointer",
       }}
     >
       <div className="flex items-center justify-between mb-3">
@@ -1163,7 +1182,7 @@ function Experience() {
               }}
             />
 
-            <GlassCard className="p-8">
+            <GlassCard className="p-8 transition-all hover:shadow-[0_0_40px_rgba(56,189,248,0.12)]">
               <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
                 <div>
                   <h3
@@ -1269,7 +1288,7 @@ function Projects() {
           My Projects
         </SectionTitle>
         <h3 className="text-3xl font-bold text-white mt-20 mb-8">
-          Featured Projects
+           🚀 Production-Level Projects
         </h3>
 
        <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-7">
@@ -1283,10 +1302,10 @@ function Projects() {
         </div>
 
         <h3 className="text-3xl font-bold text-white mt-20 mb-8">
-          Academic Projects
+           🎓 Academic & Learning Projects
         </h3>
 
-        <div className="grid md:grid-cols-2 gap-7">
+        <div className="grid md:grid-cols-2 xl:grid-cols-3">
           {otherProjects.map((p, i) => (
             <ProjectCard
               key={p.title}
@@ -1322,8 +1341,8 @@ function ProjectCard({
         background: "rgba(255,255,255,0.03)",
         border: `1px solid ${hov ? "rgba(56,189,248,0.28)" : "rgba(255,255,255,0.07)"}`,
         boxShadow: hov
-          ? "0 24px 60px rgba(0,0,0,0.45), 0 0 30px rgba(56,189,248,0.08)"
-          : "0 8px 32px rgba(0,0,0,0.25)",
+  ? "0 30px 80px rgba(0,0,0,0.5), 0 0 35px rgba(56,189,248,0.12)"
+  : "0 8px 32px rgba(0,0,0,0.25)",
         transform: hov ? "translateY(-7px)" : "translateY(0)",
         backdropFilter: "blur(12px)",
       }}
@@ -1370,6 +1389,8 @@ function ProjectCard({
       background: "rgba(56,189,248,0.08)",
       border: "1px solid rgba(56,189,248,0.18)",
       color: "#38bdf8",
+      fontFamily: "'JetBrains Mono'",
+      transition: "all 0.2s ease"
     }}
   >
     {project.badge}
@@ -1469,7 +1490,7 @@ function ProjBtn({ children, icon, color }: { children: React.ReactNode; icon: R
     : { bg: "rgba(139,92,246,0.08)", bgh: "rgba(139,92,246,0.16)", border: "rgba(139,92,246,0.18)", text: "#a78bfa" }
   return (
     <button
-      className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium transition-all"
+      className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium transition-all hover:scale-105 active:scale-95"
       style={{ background: c.bg, border: `1px solid ${c.border}`, color: c.text }}
       onMouseEnter={e => { e.currentTarget.style.background = c.bgh }}
       onMouseLeave={e => { e.currentTarget.style.background = c.bg }}
