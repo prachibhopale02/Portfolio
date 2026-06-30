@@ -1,0 +1,551 @@
+Design a premium futuristic portfolio website for a Full Stack Developer named "Prachi Bhopale".
+
+The portfolio should feel like a high-end developer portfolio that could belong to an engineer at Google, Microsoft, Stripe, or Vercel. The design should be Apple-inspired in its simplicity but enhanced with futuristic cyber aesthetics, glassmorphism, subtle neon lighting, premium gradients, floating UI elements, and smooth micro-interactions.
+
+The website must be fully responsive for desktop, tablet, and mobile.
+
+========================================
+DESIGN STYLE
+========================================
+
+Theme:
+• Apple-inspired premium minimalism
+• Futuristic UI
+• Cyber aesthetic
+• Glassmorphism
+• Soft glowing elements
+• Modern developer portfolio
+• Premium animations
+• Dark theme
+
+Color Palette:
+Background:
+#050816
+
+Secondary Background:
+#0B1120
+
+Glass Cards:
+rgba(255,255,255,0.08)
+
+Primary Accent:
+#38BDF8
+
+Secondary Accent:
+#8B5CF6
+
+Gradient:
+Blue → Purple → Cyan
+
+Text:
+White
+Light Gray
+
+Avoid bright or flashy colors.
+Everything should feel elegant and premium.
+
+Use plenty of whitespace.
+
+Rounded corners (20-30px).
+
+Soft shadows.
+
+Premium typography.
+
+Use SF Pro Display or Inter font.
+
+========================================
+BACKGROUND
+========================================
+
+The background should feel alive.
+
+Include:
+
+• Animated grid
+• Floating blurred gradients
+• Small glowing particles
+• Mouse glow effect
+• Aurora lighting
+• Soft animated stars
+• Glass floating objects
+• Premium depth
+
+Nothing should distract from readability.
+
+========================================
+NAVBAR
+========================================
+
+Sticky transparent glass navbar.
+
+Logo:
+PB
+
+Navigation:
+
+Home
+About
+Skills
+Experience
+Projects
+Education
+Contact
+
+Right side:
+
+Download Resume button
+
+Smooth scrolling.
+
+========================================
+HERO SECTION
+========================================
+
+Large split-screen layout.
+
+LEFT SIDE
+
+Greeting:
+
+Hello, I'm
+
+Large title:
+
+Prachi Bhopale
+
+Subtitle:
+
+Full Stack Developer
+
+Animated typing effect:
+
+Building Modern Web Applications with React & .NET
+
+Description:
+
+Passionate Full Stack Developer with internship experience developing scalable web applications using React.js, Next.js, Node.js, Express.js, MySQL, and MongoDB. Skilled at building responsive user interfaces, REST APIs, authentication systems, and enterprise-level business applications. Currently pursuing M.Sc. Computer Science while actively seeking Full Stack Developer opportunities.
+
+Buttons:
+
+Download Resume
+
+Contact Me
+
+GitHub
+
+LinkedIn
+
+RIGHT SIDE
+
+Professional circular profile image.
+
+Behind the image:
+
+Glowing animated rings
+
+Floating technology icons:
+
+React
+Node.js
+.NET
+JavaScript
+MySQL
+MongoDB
+Git
+
+Very premium animations.
+
+========================================
+ABOUT SECTION
+========================================
+
+Glassmorphism card.
+
+Include a futuristic illustration.
+
+Text:
+
+"I'm a Full Stack Developer passionate about creating scalable and modern web applications. I enjoy transforming ideas into real-world software through clean code, responsive interfaces, and efficient backend systems. I continuously learn new technologies and enjoy solving complex development challenges."
+
+Show animated statistics:
+
+6+
+Months Internship
+
+4+
+Major Projects
+
+10+
+Technologies
+
+100%
+Learning Mindset
+
+========================================
+SKILLS
+========================================
+
+Modern skill cards.
+
+Categories:
+
+Frontend
+
+React
+Next.js
+HTML
+CSS
+JavaScript
+
+Backend
+
+Node.js
+Express.js
+PHP
+.NET
+
+Database
+
+MySQL
+MongoDB
+
+Programming
+
+C
+C++
+Java
+Python
+
+Tools
+
+Git
+VS Code
+Postman
+
+Each skill should have:
+
+icon
+
+hover animation
+
+glow effect
+
+progress indicator
+
+========================================
+EXPERIENCE
+========================================
+
+Timeline layout.
+
+Company:
+
+Chemito Infotech Pvt. Ltd.
+
+Role:
+
+Full Stack Developer Intern
+
+Duration:
+
+6 Months
+
+Responsibilities:
+
+Developed enterprise web applications
+
+Built REST APIs
+
+Authentication
+
+Role-based access control
+
+CRUD operations
+
+React.js
+
+Next.js
+
+Node.js
+
+Express.js
+
+MongoDB
+
+MySQL
+
+Git collaboration
+
+Performance optimization
+
+Use premium timeline animations.
+
+========================================
+PROJECTS
+========================================
+
+Large animated project cards.
+
+Each card should contain:
+
+Project image placeholder
+
+Technology badges
+
+Description
+
+Features
+
+GitHub button
+
+Live Demo button
+
+Animated hover
+
+Projects:
+
+1.
+Job Portal Website
+
+Tech:
+
+HTML
+CSS
+JavaScript
+Node.js
+MySQL
+
+Features:
+
+Job Posting
+
+Applications
+
+Admin Panel
+
+Authentication
+
+Profile Management
+
+----------------------------------------
+
+2.
+
+Online Art Gallery
+
+Tech:
+
+HTML
+
+CSS
+
+PHP
+
+MySQL
+
+Features:
+
+Browse Art
+
+Orders
+
+Gallery
+
+Responsive Design
+
+----------------------------------------
+
+3.
+
+Chemito CRM
+
+Tech:
+
+React
+
+Node.js
+
+Express
+
+MySQL
+
+Modules:
+
+Projects
+
+Orders
+
+Invoices
+
+Follow-ups
+
+Sales
+
+Production
+
+----------------------------------------
+
+4.
+
+Chemito Project Management
+
+Tech:
+
+React
+
+Node.js
+
+Express
+
+MySQL
+
+Modules:
+
+Tasks
+
+Calendar
+
+Notifications
+
+Dashboard
+
+Discussions
+
+Workload Tracking
+
+========================================
+EDUCATION
+========================================
+
+Timeline.
+
+M.Sc Computer Science
+
+Savitribai Phule Pune University
+
+2024-Present
+
+----------------------------------------
+
+B.Sc Computer Science
+
+CGPA 7.86
+
+2021-2024
+
+----------------------------------------
+
+HSC
+
+86.17%
+
+----------------------------------------
+
+SSC
+
+89.80%
+
+========================================
+CONTACT
+========================================
+
+Glass card.
+
+Left:
+
+Email
+
+Phone
+
+LinkedIn
+
+GitHub
+
+Right:
+
+Modern Contact Form
+
+Name
+
+Email
+
+Message
+
+Animated Send Button
+
+========================================
+FOOTER
+========================================
+
+Minimal.
+
+Made with ❤️ by Prachi Bhopale
+
+Social Icons.
+
+========================================
+ANIMATIONS
+========================================
+
+Extremely smooth.
+
+Framer Motion style.
+
+Include:
+
+Fade
+
+Scale
+
+Slide
+
+Parallax
+
+Mouse tracking
+
+Floating cards
+
+Button ripple
+
+Hover glow
+
+Magnetic buttons
+
+Cursor glow
+
+Scroll progress
+
+Section reveal
+
+Typing animation
+
+Floating technology icons
+
+Aurora background
+
+Glass reflections
+
+Premium loading animation
+
+========================================
+SPECIAL EFFECTS
+========================================
+
+• Apple-like smoothness
+• Premium shadows
+• Glass reflections
+• Hover transformations
+• Soft neon borders
+• Dynamic lighting
+• Animated gradients
+• Floating blobs
+• Noise texture
+• 3D depth illusion
+• Premium scrolling experience
+
+========================================
+FINAL GOAL
+========================================
+
+The portfolio should immediately impress recruiters within the first 5 seconds. It should look like a premium, award-winning developer portfolio that is elegant, futuristic, modern, highly interactive, visually stunning, yet easy to navigate. Every section should feel polished with consistent spacing, typography, animations, and high-end UI design. The final result should be suitable for showcasing a Full Stack Developer applying for software engineering roles.
