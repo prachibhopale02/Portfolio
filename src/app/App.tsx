@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useMemo } from "react"
+import { Analytics } from "@vercel/analytics/next"
 import { motion, useInView } from "motion/react"
 import {
   Github, Linkedin, Mail, Phone, Download, ExternalLink,
@@ -618,7 +619,29 @@ function Hero() {
             >
               Prachi<br />Bhopale
             </h1>
-
+              <div
+  className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6"
+  style={{
+    background: "rgba(34,197,94,0.12)",
+    border: "1px solid rgba(34,197,94,0.25)",
+  }}
+>
+  <span
+    style={{
+      width: 10,
+      height: 10,
+      borderRadius: "50%",
+      background: "#22c55e",
+      boxShadow: "0 0 10px #22c55e",
+    }}
+  />
+  <span
+    className="text-sm font-medium"
+    style={{ color: "#86efac" }}
+  >
+    Available for Full-Time Opportunities
+  </span>
+</div>
             <p
               className="text-xl font-semibold mb-4 text-slate-300"
               style={{ color: "#94a3b8", fontFamily: "'Outfit', sans-serif" }}
