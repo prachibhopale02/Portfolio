@@ -1600,11 +1600,31 @@ ${form.message}`;
 }
 
   const info = [
-    { icon: <Mail size={16} />, label: "Email", value: "prachibhopale2113@gmail.com" },
-    { icon: <Phone size={16} />, label: "Phone", value: "+91 77740 33057" },
-    { icon: <Linkedin size={16} />, label: "LinkedIn", value: "https://www.linkedin.com/in/prachi-bhopale-3741a02a7" },
-    { icon: <Github size={16} />, label: "GitHub", value: "https://github.com/prachibhopale02" },
-  ]
+  {
+    icon: <Mail size={16} />,
+    label: "Email",
+    value: "prachibhopale2113@gmail.com",
+    link: "mailto:prachibhopale2113@gmail.com",
+  },
+  {
+    icon: <Phone size={16} />,
+    label: "Phone",
+    value: "+91 7774033057",
+    link: "tel:+917774033057",
+  },
+  {
+    icon: <Linkedin size={16} />,
+    label: "LinkedIn",
+    value: "linkedin.com/in/prachi-bhopale-3741a02a7",
+    link: "https://www.linkedin.com/in/prachi-bhopale-3741a02a7",
+  },
+  {
+    icon: <Github size={16} />,
+    label: "GitHub",
+    value: "github.com/prachibhopale02",
+    link: "https://github.com/prachibhopale02",
+  },
+];
 
   return (
     <RevealSection id="contact" className="py-24 px-6">
@@ -1651,7 +1671,15 @@ ${form.message}`;
                   </div>
                   <div>
                     <p className="text-slate-500 text-xs">{item.label}</p>
-                    <p className="text-slate-300 text-sm font-medium">{item.value}</p>
+                    <a
+  href={item.link}
+  target={item.label === "LinkedIn" || item.label === "GitHub" ? "_blank" : undefined}
+  rel={item.label === "LinkedIn" || item.label === "GitHub" ? "noopener noreferrer" : undefined}
+  className="text-slate-300 text-sm font-medium hover:text-sky-400 transition-colors break-all"
+  style={{ textDecoration: "none" }}
+>
+  {item.value}
+</a>
                   </div>
                 </div>
               ))}
