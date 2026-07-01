@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useMemo } from "react"
-import { Analytics } from "@vercel/analytics/next"
+import { Analytics } from "@vercel/analytics/react"
 import { motion, useInView } from "motion/react"
 import {
   Github, Linkedin, Mail, Phone, Download, ExternalLink,
@@ -1963,6 +1963,7 @@ export default function App() {
 
       <Footer />
       <ScrollTop />
+      <Analytics />
     </div>
   )
 }
