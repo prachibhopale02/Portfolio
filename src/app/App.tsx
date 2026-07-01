@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useMemo } from "react"
 import { Analytics } from "@vercel/analytics/react"
 import { motion, useInView } from "motion/react"
+import LoadingScreen from "./LoadingScreen";
 import {
   Github, Linkedin, Mail, Phone, Download, ExternalLink,
   Code2, Server, Database, Terminal, Wrench, ChevronDown,
@@ -1912,6 +1913,18 @@ color:"white"
 
 export default function App() {
   const progress = useScrollProgress()
+  const [loading, setLoading] = useState(true);
+
+useEffect(() => {
+  const timer = setTimeout(() => {
+    setLoading(false);
+  }, 2300);
+
+  return () => clearTimeout(timer);
+}, []);
+if (loading) {
+  return <LoadingScreen />;
+}
   
   return (
     <div style={{ minHeight: "100vh", background: "#050816", fontFamily: "'Inter', sans-serif" }}>
@@ -1944,6 +1957,40 @@ export default function App() {
         ::-webkit-scrollbar-thumb { background: rgba(56,189,248,0.25); border-radius: 2px; }
         ::-webkit-scrollbar-thumb:hover { background: rgba(56,189,248,0.45); }
         * { box-sizing: border-box; }
+        @keyframes pulse{
+0%,100%{
+transform:scale(1);
+}
+50%{
+transform:scale(1.08);
+}
+}
+
+@keyframes float1{
+0%,100%{
+transform:translate(0,0);
+}
+50%{
+transform:translate(-40px,25px);
+}
+}
+
+@keyframes float2{
+0%,100%{
+transform:translate(0,0);
+}
+50%{
+transform:translate(35px,-30px);
+}
+}
+@keyframes rotateGlow{
+from{
+transform:rotate(0deg);
+}
+to{
+transform:rotate(360deg);
+}
+}
       `}</style>
 
       <Background />
